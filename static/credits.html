@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo credits · CAPTCHA Sandbox</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <a class="brand" href="./">CAPTCHA Sandbox</a>
+    <nav>
+      <a href="v1.html">reCAPTCHA v1</a>
+      <a href="v2.html">reCAPTCHA v2</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Photo credits</h1>
+    <p class="lede">The reCAPTCHA v2 photos come from Wikimedia Commons and are used under the licenses listed below.</p>
+    <div class="panel">
+      <table class="history" id="credits">
+        <thead><tr><th>Category</th><th>Photo</th><th>Author</th><th>License</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </main>
+  <script>
+    function link(text, href) {
+      if (!href) return document.createTextNode(text);
+      const a = document.createElement('a');
+      a.href = href;
+      a.textContent = text;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      return a;
+    }
+    fetch('captcha-images/credits.json').then(r => r.json()).then(credits => {
+      const tbody = document.querySelector('#credits tbody');
+      for (const c of credits) {
+        const tr = document.createElement('tr');
+        const cells = [
+          document.createTextNode(c.category),
+          link(c.title, c.source),
+          document.createTextNode(c.author),
+          link(c.license, c.licenseUrl),
+        ];
+        for (const node of cells) {
+          const td = document.createElement('td');
+          td.append(node);
+          tr.append(td);
+        }
+        tbody.append(tr);
+      }
+    });
+  </script>
+</body>
+</html>

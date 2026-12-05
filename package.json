@@ -1,0 +1,14 @@
+{
+  "name": "captcha-sandbox",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local sandbox for testing reCAPTCHA v1 (simulated), v2 and v3.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "fetch-images": "node scripts/fetch-images.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

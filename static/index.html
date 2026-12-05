@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>~*~ Welcome to the CAPTCHA Sandbox ~*~</title>
+  <style>
+    /* A late-1990s personal homepage. */
+    body {
+      margin: 0; padding: 16px 0 40px;
+      color: #fff; font: 16px "Times New Roman", Times, serif;
+      background-color: #000018;
+      background-image:
+        radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+        radial-gradient(1px 1px at 90px 120px, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 150px 60px, #ffd, transparent),
+        radial-gradient(1px 1px at 60px 170px, #aaf, transparent),
+        radial-gradient(1.5px 1.5px at 180px 190px, #fff, transparent),
+        radial-gradient(1px 1px at 120px 10px, #ccf, transparent);
+      background-size: 200px 200px;
+    }
+    a { color: #0ff; }
+    a:visited { color: #f0f; }
+    a:hover { color: #ff0; }
+    #page { width: 760px; margin: 0 auto; text-align: center; }
+
+    h1 {
+      font: bold 40px "Comic Sans MS", "Comic Sans", cursive; margin: 10px 0 4px;
+      text-shadow: 3px 3px 0 #303;
+    }
+    h1 span:nth-child(6n+1) { color: #f33; }
+    h1 span:nth-child(6n+2) { color: #f90; }
+    h1 span:nth-child(6n+3) { color: #ff3; }
+    h1 span:nth-child(6n+4) { color: #3f3; }
+    h1 span:nth-child(6n+5) { color: #3cf; }
+    h1 span:nth-child(6n+6) { color: #c6f; }
+    .tagline { color: #ff0; font-style: italic; margin: 0 0 12px; }
+
+    marquee {
+      display: block; background: #000080; color: #ff0; font: bold 15px "Courier New", monospace;
+      border: 2px inset #66f; padding: 4px 0; margin: 10px 0 16px;
+    }
+
+    hr.rainbow {
+      height: 6px; border: none; margin: 22px 0;
+      background: linear-gradient(90deg, #f00, #f90, #ff0, #0f0, #0cf, #00f, #c0f);
+    }
+
+    .construction {
+      display: inline-flex; align-items: center; gap: 12px; padding: 6px 16px; margin: 4px 0 6px;
+      background: repeating-linear-gradient(45deg, #fc0 0 14px, #000 14px 28px);
+      border: 3px outset #fc0;
+    }
+    .construction span {
+      background: #fc0; color: #000; font: bold 14px Arial, sans-serif; padding: 3px 8px; letter-spacing: 1px;
+    }
+    .construction svg { width: 34px; height: 34px; background: #fc0; padding: 2px; }
+
+    .blink { animation: blink 1s steps(1) infinite; color: #f00; font-weight: bold; font-family: Arial, sans-serif; }
+    @keyframes blink { 50% { visibility: hidden; } }
+
+    table.links {
+      margin: 0 auto; border-collapse: separate; border-spacing: 4px; width: 640px;
+      border: 4px outset #888; background: #c0c0c0; color: #000;
+    }
+    table.links th {
+      background: #000080; color: #fff; font: bold 16px Arial, sans-serif; padding: 6px;
+      border: 2px outset #66f;
+    }
+    table.links td { background: #fff; border: 2px inset #888; padding: 10px; text-align: left; vertical-align: top; }
+    table.links td.go { text-align: center; vertical-align: middle; width: 170px; background: #ffffcc; }
+    table.links a { color: #00e; font-weight: bold; font-size: 18px; }
+    table.links a:visited { color: #551a8b; }
+    .bullet { color: #f00; }
+
+    .counter { margin: 6px 0; }
+    .counter .digits {
+      display: inline-flex; gap: 2px; padding: 3px; background: #222; border: 2px inset #666;
+      vertical-align: middle;
+    }
+    .counter .digits b {
+      display: inline-block; width: 16px; padding: 2px 0; background: #000; color: #3f3;
+      font: bold 18px "Courier New", monospace; text-shadow: 0 0 4px #3f3;
+    }
+
+    .webring {
+      display: inline-block; border: 3px ridge #c0c; background: #303; padding: 8px 18px; margin: 4px 0;
+      font: 14px Arial, sans-serif;
+    }
+    .webring b { color: #f9f; }
+
+    .badges { display: flex; justify-content: center; gap: 8px; margin: 18px 0 8px; flex-wrap: wrap; }
+    .badge {
+      width: 88px; height: 31px; box-sizing: border-box; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; font: bold 9px Verdana, sans-serif; line-height: 1.1;
+      border: 1px solid #fff; outline: 1px solid #000;
+    }
+    .badge big { font-size: 12px; }
+    .b1 { background: linear-gradient(#fff, #9cf); color: #003; }
+    .b2 { background: #000; color: #0f0; font-family: "Courier New", monospace; }
+    .b3 { background: linear-gradient(#ff9, #f90); color: #600; }
+    .b4 { background: linear-gradient(#ccc, #777); color: #fff; text-shadow: 1px 1px #000; }
+
+    .small { font-size: 12px; color: #aaa; }
+    .small a { color: #aaa; }
+  </style>
+  <script src="captcha.js"></script>
+</head>
+<body>
+  <div id="page">
+    <h1 aria-label="Welcome to the CAPTCHA Sandbox!"></h1>
+    <p class="tagline">~ Your #1 source for proving you are NOT a robot on the World Wide Web ~</p>
+
+    <div class="construction" role="img" aria-label="Under construction">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="22" cy="7" r="4"/>
+        <path d="M21 12l-5 12 6 2 3 12M16 24l-6 14M19 15l-9 5M23 14l7 6" stroke="#000" stroke-width="3" fill="none"/>
+        <path d="M30 20l6-6M33 17l4 4" stroke="#000" stroke-width="2.5"/>
+      </svg>
+      <span>UNDER CONSTRUCTION</span>
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M20 4L37 36H3z" fill="#000"/><path d="M20 10L32 33H8z" fill="#fc0"/>
+        <rect x="18.5" y="16" width="3" height="10" fill="#000"/><rect x="18.5" y="28" width="3" height="3" fill="#000"/>
+      </svg>
+    </div>
+
+    <marquee scrollamount="5">*** WELCOME!!! *** Try out two CAPTCHAs from the history of the Internet *** reCAPTCHA v2 now has REAL photos!!! *** Don't forget to tell your friends about this site! ***</marquee>
+
+    <table class="links">
+      <tr><th colspan="2">~*~ THE CAPTCHAS ~*~</th></tr>
+      <tr>
+        <td>
+          <span class="bullet">&#9733;</span> <b>reCAPTCHA v1</b><br>
+          Squint at two wobbly words and type them in. Can you read them?? It's harder than it looks!
+        </td>
+        <td class="go"><a href="v1.html">CLICK HERE</a><br>to try v1!</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="bullet">&#9733;</span> <b>reCAPTCHA v2</b> <span class="blink">NEW!</span><br>
+          Tick the "I'm not a robot" box, then pick every picture with the thing they ask for.
+        </td>
+        <td class="go"><a href="v2.html">CLICK HERE</a><br>to try v2!</td>
+      </tr>
+    </table>
+
+    <hr class="rainbow">
+
+    <div class="counter">
+      You have visited this page <span class="digits" id="counter" aria-live="polite"></span> times!
+    </div>
+    <p class="small">(Thanks for stopping by!!)</p>
+
+    <div class="webring">
+      <a href="v1.html">&laquo; Prev</a> &nbsp;|&nbsp; <b>The CAPTCHA Web Ring</b> &nbsp;|&nbsp; <a href="v2.html">Next &raquo;</a>
+    </div>
+
+    <div class="badges" aria-hidden="true">
+      <div class="badge b1"><big>Made with</big>Notepad</div>
+      <div class="badge b2"><big>&lt;HTML&gt;</big>3.2 POWERED</div>
+      <div class="badge b3"><big>Y2K</big>READY!</div>
+      <div class="badge b4"><big>800 x 600</big>Best viewed at</div>
+    </div>
+
+    <p class="small">
+      Best viewed with any browser at 800x600 resolution.<br>
+      Last updated: December 5, 1998 &middot; <a href="credits.html">Photo credits</a>
+    </p>
+  </div>
+
+  <script>
+    // Rainbow heading, one colored letter at a time.
+    const h1 = document.querySelector('h1');
+    for (const ch of h1.getAttribute('aria-label')) {
+      const span = document.createElement('span');
+      span.textContent = ch;
+      span.setAttribute('aria-hidden', 'true');
+      h1.append(span);
+    }
+
+    // Visit counter (counts this browser's visits), padded like an old odometer.
+    {
+      const hits = captcha.countVisit();
+      const box = document.getElementById('counter');
+      box.setAttribute('aria-label', String(hits));
+      for (const d of String(hits).padStart(6, '0')) {
+        const b = document.createElement('b');
+        b.textContent = d;
+        b.setAttribute('aria-hidden', 'true');
+        box.append(b);
+      }
+    }
+  </script>
+</body>
+</html>
