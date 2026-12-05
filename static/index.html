@@ -102,10 +102,40 @@
 
     .small { font-size: 12px; color: #aaa; }
     .small a { color: #aaa; }
+
+    /* Flying pixel cat with a rainbow trail. */
+    body { overflow-x: hidden; }
+    #flyer {
+      position: absolute; top: 150px; left: 0; z-index: 5; pointer-events: none;
+      display: flex; align-items: center;
+      animation: fly 9s linear infinite;
+    }
+    @keyframes fly { from { transform: translateX(-420px); } to { transform: translateX(100vw); } }
+    #flyer .trail { display: flex; margin-right: -14px; }
+    #flyer .trail i {
+      display: block; width: 24px; height: 36px;
+      background: linear-gradient(#f00 0 16.6%, #f90 0 33.3%, #ff0 0 50%, #3f3 0 66.6%, #09f 0 83.3%, #63f 0);
+      animation: wave .4s steps(1) infinite;
+    }
+    #flyer .trail i:nth-child(even) { animation-delay: -.2s; }
+    @keyframes wave { 0% { transform: translateY(-3px); } 50% { transform: translateY(3px); } }
+    #flyer svg { width: 112px; height: 64px; image-rendering: pixelated; animation: bob .4s steps(1) infinite; }
+    @keyframes bob { 0% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    #flyer .star { position: absolute; color: #fff; font: 14px monospace; animation: twinkle .6s steps(1) infinite; }
+    @keyframes twinkle { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { #flyer { display: none; } }
   </style>
   <script src="captcha.js"></script>
 </head>
 <body>
+  <div id="flyer" aria-hidden="true">
+    <div class="trail"></div>
+    <svg id="cat" viewBox="0 0 28 16" shape-rendering="crispEdges"></svg>
+    <span class="star" style="left:40px;top:-18px">+</span>
+    <span class="star" style="left:150px;top:44px;animation-delay:-.3s">*</span>
+    <span class="star" style="left:260px;top:-10px;animation-delay:-.15s">+</span>
+  </div>
+
   <div id="page">
     <h1 aria-label="Welcome to the CAPTCHA Sandbox!"></h1>
     <p class="tagline">~ Your #1 source for proving you are NOT a robot on the World Wide Web ~</p>
@@ -168,6 +198,37 @@
   </div>
 
   <script>
+    // Pixel-art cat surfing a floppy disk, drawn from a character map.
+    {
+      const art = [
+        '..................O...O.....',
+        '.................ODO.ODO....',
+        '.................OOOOOOO....',
+        '................OOWKOOWKO...',
+        '................OOOOPOOOO...',
+        '.T..............OOOOOOOOO...',
+        '.TT....ODOOODOOODOOOOOOO....',
+        '..TT..OODOOODOOODOOOOOOO....',
+        '...TTOOODOOODOOODOOOOOO.....',
+        '......OOOOOOOOOOOOOOOOO.....',
+        '......OO..OO......OO..OO....',
+        'BBBBBBBBBBBBBBBBBBBBBBBBBBB.',
+        'BSSSSSSSSBBBBBBBBBBLLLLLLLB.',
+        'BSSSKSSSSBBBBBBBBBBLLLLLLLB.',
+        'BSSSSSSSSBBBBBBBBBBLLLLLLLB.',
+        'BBBBBBBBBBBBBBBBBBBBBBBBBBB.',
+      ];
+      const colors = { O: '#f93', D: '#c60', T: '#f93', W: '#fff', K: '#000', P: '#f69', B: '#24c', S: '#ccd', L: '#fff' };
+      const svg = document.getElementById('cat');
+      let rects = '';
+      art.forEach((row, y) => [...row].forEach((ch, x) => {
+        if (colors[ch]) rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="${colors[ch]}"/>`;
+      }));
+      svg.innerHTML = rects;
+      const trail = document.querySelector('#flyer .trail');
+      for (let i = 0; i < 12; i++) trail.append(document.createElement('i'));
+    }
+
     // Rainbow heading, one colored letter at a time.
     const h1 = document.querySelector('h1');
     for (const ch of h1.getAttribute('aria-label')) {
