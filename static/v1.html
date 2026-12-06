@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Security Check - CAPTCHA Sandbox</title>
   <script src="captcha.js"></script>
   <style>
@@ -15,7 +16,7 @@
     }
     a { color: #1a4f9c; }
     a:hover { color: #c60; }
-    #wrap { width: 780px; margin: 0 auto; }
+    #wrap { max-width: 780px; margin: 0 auto; }
     #header {
       margin-top: 18px; height: 72px; padding: 0 20px;
       background: linear-gradient(#6f97cf, #3a66a8 55%, #2d5590);
@@ -58,7 +59,7 @@
 
     /* The v1 widget, red theme. */
     #recaptcha {
-      width: 318px; padding: 6px; border-radius: 7px;
+      width: 330px; max-width: 100%; box-sizing: border-box; padding: 6px; border-radius: 7px;
       background: linear-gradient(#a40000, #7d0000);
       font: 11px Verdana, Arial, sans-serif;
     }
@@ -66,12 +67,12 @@
       background: #fff; border-radius: 5px; height: 57px; padding: 2px;
       display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
-    #rc-image img { width: 300px; height: 57px; object-fit: contain; display: block; }
+    #rc-image img { width: 100%; max-width: 300px; height: 57px; object-fit: contain; display: block; }
     #rc-audio { text-align: center; }
     #rc-audio a { font-weight: bold; font-size: 12px; }
     #rc-bottom { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
     #rc-input {
-      width: 176px; padding: 6px 7px 4px; border-radius: 5px;
+      flex: 1; min-width: 0; max-width: 176px; padding: 6px 7px 4px; border-radius: 5px;
       background: linear-gradient(#ffeaa1, #ffd665);
     }
     #rc-input input {
@@ -91,8 +92,23 @@
     #rc-logo b { font: bold 14px Arial, sans-serif; letter-spacing: -.3px; display: block; line-height: 1; }
     #rc-logo small { font-size: 9px; display: block; }
     #rc-help {
-      width: 318px; box-sizing: border-box; margin-top: 6px; padding: 8px 10px; font-size: 11px;
+      width: 330px; max-width: 100%; box-sizing: border-box; margin-top: 6px; padding: 8px 10px; font-size: 11px;
       background: #ffffe1; border: 1px solid #c9c98a;
+    }
+
+    /* Phones. */
+    @media (max-width: 600px) {
+      #header { margin-top: 0; height: 56px; padding: 0 12px; border-radius: 0; border-left: none; border-right: none; }
+      #header .logo { font-size: 21px; }
+      #tabs { padding: 6px 6px 0; border-left: none; border-right: none; }
+      #tabs a { padding: 5px 9px; }
+      #content { padding: 18px 12px 22px; min-height: 0; border-left: none; border-right: none; }
+      fieldset { padding: 10px 8px 14px; }
+      #rc-logo b { font-size: 12px; }
+      #rc-logo svg { width: 28px; height: 28px; }
+      /* 16px stops iPhones zooming in when the field is tapped. */
+      #rc-input input { font-size: 16px; }
+      .old-button { font-size: 15px; padding: 6px 18px; }
     }
   </style>
 </head>

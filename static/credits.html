@@ -44,8 +44,10 @@
           document.createTextNode(c.author),
           link(c.license, c.licenseUrl),
         ];
-        for (const node of cells) {
+        const labels = ['Category', 'Photo', 'Author', 'License'];
+        for (const [i, node] of cells.entries()) {
           const td = document.createElement('td');
+          td.dataset.label = labels[i];
           td.append(node);
           tr.append(td);
         }

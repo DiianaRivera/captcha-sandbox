@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>~*~ Welcome to the CAPTCHA Sandbox ~*~</title>
   <style>
     /* A late-1990s personal homepage. */
@@ -21,10 +22,10 @@
     a { color: #0ff; }
     a:visited { color: #f0f; }
     a:hover { color: #ff0; }
-    #page { width: 760px; margin: 0 auto; text-align: center; }
+    #page { max-width: 760px; margin: 0 auto; padding: 0 12px; box-sizing: border-box; text-align: center; }
 
     h1 {
-      font: bold 40px "Comic Sans MS", "Comic Sans", cursive; margin: 10px 0 4px;
+      font: bold clamp(26px, 7vw, 40px) "Comic Sans MS", "Comic Sans", cursive; margin: 10px 0 4px;
       text-shadow: 3px 3px 0 #303;
     }
     h1 span:nth-child(6n+1) { color: #f33; }
@@ -59,7 +60,7 @@
     @keyframes blink { 50% { visibility: hidden; } }
 
     table.links {
-      margin: 0 auto; border-collapse: separate; border-spacing: 4px; width: 640px;
+      margin: 0 auto; border-collapse: separate; border-spacing: 4px; width: 100%; max-width: 640px;
       border: 4px outset #888; background: #c0c0c0; color: #000;
     }
     table.links th {
@@ -124,6 +125,23 @@
     #flyer .star { position: absolute; color: #fff; font: 14px monospace; animation: twinkle .6s steps(1) infinite; }
     @keyframes twinkle { 50% { opacity: 0; } }
     @media (prefers-reduced-motion: reduce) { #flyer { display: none; } }
+
+    /* Phones. */
+    @media (max-width: 600px) {
+      .tagline { font-size: 14px; }
+      .construction { gap: 6px; padding: 5px 8px; }
+      .construction span { font-size: 11px; padding: 3px 5px; }
+      .construction svg { width: 24px; height: 24px; }
+      table.links td { padding: 8px; font-size: 15px; }
+      table.links td.go { width: 92px; }
+      table.links a { font-size: 15px; }
+      .webring { padding: 8px 10px; font-size: 13px; }
+      #flyer { top: 130px; }
+      #flyer .trail i { width: 14px; height: 21px; }
+      #flyer .trail { margin-right: -8px; }
+      #flyer svg { width: 66px; height: 38px; }
+      #flyer .star { display: none; }
+    }
   </style>
   <script src="captcha.js"></script>
 </head>
