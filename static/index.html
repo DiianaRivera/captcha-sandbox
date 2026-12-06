@@ -120,7 +120,7 @@
     }
     #flyer .trail i:nth-child(even) { animation-delay: -.2s; }
     @keyframes wave { 0% { transform: translateY(-3px); } 50% { transform: translateY(3px); } }
-    #flyer svg { width: 112px; height: 64px; image-rendering: pixelated; animation: bob .4s steps(1) infinite; }
+    #flyer svg { width: 120px; height: 72px; image-rendering: pixelated; animation: bob .4s steps(1) infinite; }
     @keyframes bob { 0% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
     #flyer .star { position: absolute; color: #fff; font: 14px monospace; animation: twinkle .6s steps(1) infinite; }
     @keyframes twinkle { 50% { opacity: 0; } }
@@ -139,7 +139,7 @@
       #flyer { top: 130px; }
       #flyer .trail i { width: 14px; height: 21px; }
       #flyer .trail { margin-right: -8px; }
-      #flyer svg { width: 66px; height: 38px; }
+      #flyer svg { width: 70px; height: 42px; }
       #flyer .star { display: none; }
     }
   </style>
@@ -148,7 +148,7 @@
 <body>
   <div id="flyer" aria-hidden="true">
     <div class="trail"></div>
-    <svg id="cat" viewBox="0 0 28 16" shape-rendering="crispEdges"></svg>
+    <svg id="cat" viewBox="0 0 30 18" shape-rendering="crispEdges"></svg>
     <span class="star" style="left:40px;top:-18px">+</span>
     <span class="star" style="left:150px;top:44px;animation-delay:-.3s">*</span>
     <span class="star" style="left:260px;top:-10px;animation-delay:-.15s">+</span>
@@ -216,27 +216,30 @@
   </div>
 
   <script>
-    // Pixel-art cat surfing a floppy disk, drawn from a character map.
+    // Pixel-art tabby cat surfing a floppy disk, drawn from a character map.
     {
       const art = [
-        '..................O...O.....',
-        '.................ODO.ODO....',
-        '.................OOOOOOO....',
-        '................OOWKOOWKO...',
-        '................OOOOPOOOO...',
-        '.T..............OOOOOOOOO...',
-        '.TT....ODOOODOOODOOOOOOO....',
-        '..TT..OODOOODOOODOOOOOOO....',
-        '...TTOOODOOODOOODOOOOOO.....',
-        '......OOOOOOOOOOOOOOOOO.....',
-        '......OO..OO......OO..OO....',
-        'BBBBBBBBBBBBBBBBBBBBBBBBBBB.',
-        'BSSSSSSSSBBBBBBBBBBLLLLLLLB.',
-        'BSSSKSSSSBBBBBBBBBBLLLLLLLB.',
-        'BSSSSSSSSBBBBBBBBBBLLLLLLLB.',
-        'BBBBBBBBBBBBBBBBBBBBBBBBBBB.',
+        '...................O.......O..',
+        '..................OEO.....OEO.',
+        '..................OOODODODOOO.',
+        '..................OOOODODOOOO.',
+        '..DD..............OOGKOOOGKOO.',
+        '..OO..............OOOOWPWOOOO.',
+        '...DD.............OOOWWWWWOOO.',
+        '...OO..............OOOWWWOOO..',
+        '....DD..OOOOOOOOOOOOOOOOOOO...',
+        '.....OOODOODOODOODOOOOOOOO....',
+        '.......OODOODOODOODOOOOOOO....',
+        '.......LLLLLLLLLLLLLLLLLLL....',
+        '.......OO..OO.......OO..OO....',
+        '.......WW..WW.......WW..WW....',
+        'BBBBBBBBBBBBBBBBBBBBBBBBBBBBB.',
+        'BSSSSSSSSSBBBBBBBBBBYYYYYYYYB.',
+        'BSSSKSSSSSBBBBBBBBBBYYYYYYYYB.',
+        'BBBBBBBBBBBBBBBBBBBBBBBBBBBBB.',
       ];
-      const colors = { O: '#f93', D: '#c60', T: '#f93', W: '#fff', K: '#000', P: '#f69', B: '#24c', S: '#ccd', L: '#fff' };
+      // Grey-brown tabby: dark stripes, green eyes, pink nose, white muzzle and paws.
+      const colors = { O: '#7d6b57', D: '#3b3027', L: '#a99780', W: '#f1ece2', G: '#a7bd86', K: '#111', P: '#d98c84', E: '#d7a196', B: '#24c', S: '#ccd', Y: '#fff' };
       const svg = document.getElementById('cat');
       let rects = '';
       art.forEach((row, y) => [...row].forEach((ch, x) => {
